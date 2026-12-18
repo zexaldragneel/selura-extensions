@@ -55,17 +55,10 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/source-apks"
           reader_repo="zexaldragneel/selura-reader"
-          gh release download test-selura-source-pr-25-run-12 \
+          # Signed NHentai 1.4.5 from reader commit d8766b8, source build 22.
+          gh release download test-selura-nhentai-v3-run-22 \
             --repo "$reader_repo" --pattern selura-nhentai.apk \
             --dir "$RUNNER_TEMP/source-apks"
-          # Replace only NHentai with signed, CI-verified v4 thumbnail recovery.
-          # Preserve package, source identity and the other 42 extension APKs.
-          mkdir -p "$RUNNER_TEMP/nhentai-v4"
-          gh release download test-selura-nhentai-v3-run-20 \
-            --repo "$reader_repo" --pattern selura-nhentai.apk \
-            --dir "$RUNNER_TEMP/nhentai-v4"
-          test -s "$RUNNER_TEMP/nhentai-v4/selura-nhentai.apk"
-          mv "$RUNNER_TEMP/nhentai-v4/selura-nhentai.apk" "$RUNNER_TEMP/source-apks/selura-nhentai.apk"
           gh release download test-selura-mangadex-pr-26-run-3 \
             --repo "$reader_repo" --pattern selura-mangadex.apk \
             --dir "$RUNNER_TEMP/source-apks"
@@ -186,12 +179,12 @@ jobs:
           done
           test "$(find "$RUNNER_TEMP/public-store/apk" -maxdepth 1 -name '*.apk' | wc -l)" -eq 43
           sha256sum "$RUNNER_TEMP/public-store/apk/"*.apk
-      - name: Verify Hiperdex and Toonily version increases, 41 unchanged APKs and source IDs
+      - name: Verify NHentai 1.4.5, 42 unchanged APKs and source IDs
         run: |
           set -euo pipefail
           git fetch origin repo
           git show FETCH_HEAD:index.json > "$RUNNER_TEMP/previous-index.json"
-          python3 scripts/validate_hiperdex_toonily_update.py \
+          python3 scripts/validate_nhentai_v5.py \
             "$RUNNER_TEMP/previous-index.json" \
             "$RUNNER_TEMP/public-store/index.json" \
             "$RUNNER_TEMP/public-store" \
