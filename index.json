@@ -16,8 +16,8 @@
           "iconUrl": "https://raw.githubusercontent.com/zexaldragneel/selura-extensions/repo/icon/selura-nhentai.png"
         },
         "extensionLib": "1.4",
-        "versionCode": 104004,
-        "versionName": "1.4.4",
+        "versionCode": 104005,
+        "versionName": "1.4.5",
         "contentWarning": "NSFW",
         "sources": [
           {
